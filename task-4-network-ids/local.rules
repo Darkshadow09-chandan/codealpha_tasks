@@ -1,0 +1,10 @@
+# Educational Suricata local rules. Tune to your lab; false positives are possible.
+# Alert on DNS queries for a deliberately suspicious-looking test domain pattern.
+alert dns $HOME_NET any -> any 53 (msg:"LOCAL DNS query for suspicious test domain"; dns.query; content:"malware-test.invalid"; nocase; sid:1000001; rev:1;)
+
+# Alert on cleartext HTTP requests containing a common credential field name.
+# This is a signal for investigation, not proof of credential theft.
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LOCAL HTTP request contains password field"; flow:established,to_server; http.request_body; content:"password="; nocase; sid:1000002; rev:1;)
+
+# Alert on a simple HTTP user-agent marker used in a controlled lab exercise.
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LOCAL lab test user-agent marker"; flow:established,to_server; http.user_agent; content:"TrainingScanner"; nocase; sid:1000003; rev:1;)

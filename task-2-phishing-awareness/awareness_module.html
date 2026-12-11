@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phishing Awareness Training</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#172033}
+header{background:#142b4a;color:white;padding:1.5rem;border-radius:14px}
+section{border:1px solid #d8deea;border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+h1,h2{line-height:1.2} .flag{font-weight:700;color:#9b3b12} button{padding:.65rem 1rem;border:0;border-radius:8px;background:#1759a6;color:white;cursor:pointer}
+label{display:block;margin:.5rem 0} #result{font-weight:700;margin-top:1rem}
+</style></head>
+<body>
+<header><h1>Phishing Awareness</h1><p>Stop. Inspect. Verify independently. Report.</p></header>
+<section><h2>What is phishing?</h2><p>A deceptive message or website that impersonates a trusted source to steal information, money, or access.</p></section>
+<section><h2>Recognize the warning signs</h2><ul>
+<li><b>Sender:</b> an unfamiliar or misspelled email domain.</li>
+<li><b>Pressure:</b> “Act now” or threats of account closure.</li>
+<li><b>Links:</b> the real destination does not match the claimed organization.</li>
+<li><b>Requests:</b> passwords, one-time codes, payment, or unexpected sensitive data.</li>
+<li><b>Attachments:</b> unexpected files or prompts to enable macros.</li></ul>
+<p class="flag">Remember: HTTPS and a familiar logo do not prove that a website is legitimate.</p></section>
+<section><h2>Social engineering tactics</h2><p>Attackers may exploit authority, urgency, fear, curiosity, trust, or a fabricated emergency. Pause and verify using a known contact method—not the contact details in the suspicious message.</p></section>
+<section><h2>Fictional example</h2><p>“Your account will be disabled in 10 minutes. Use this link to verify your password.”</p><p><b>Red flags:</b> unexpected threat, artificial deadline, and a request to enter credentials through a message link.</p><p><b>Safer action:</b> do not click. Open the official service using a saved bookmark or known address, then report the message.</p></section>
+<section><h2>Best practices</h2><ul><li>Never share passwords, MFA codes, or recovery codes.</li><li>Use unique passwords and a password manager.</li><li>Enable multifactor authentication.</li><li>Keep software updated.</li><li>Report suspicious messages through your organization's approved channel.</li><li>If you clicked or shared data, report promptly and follow the incident-response process.</li></ul></section>
+<section><h2>Knowledge check</h2><form id="quiz">
+<p><b>1. An email says your account closes in five minutes and includes a login link. What should you do?</b></p>
+<label><input type="radio" name="q1" value="a"> Click quickly to avoid losing access</label>
+<label><input type="radio" name="q1" value="b"> Visit the official site independently and report the message</label>
+<label><input type="radio" name="q1" value="c"> Reply with your password</label>
+<p><b>2. Does HTTPS alone prove a website is genuine?</b></p>
+<label><input type="radio" name="q2" value="a"> Yes</label><label><input type="radio" name="q2" value="b"> No</label>
+<p><b>3. Someone asks for your MFA code over chat. What is safest?</b></p>
+<label><input type="radio" name="q3" value="a"> Share it if they sound senior</label>
+<label><input type="radio" name="q3" value="b"> Never share it; verify the request through a known channel</label>
+<button type="submit">Check answers</button></form><p id="result" aria-live="polite"></p></section>
+<script>
+document.getElementById('quiz').addEventListener('submit',function(e){
+ e.preventDefault();const a={q1:'b',q2:'b',q3:'b'};let score=0;
+ for(const [q,v] of Object.entries(a)){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===v)score++;}
+ document.getElementById('result').textContent='Your score: '+score+'/3. '+(score===3?'Excellent work!':'Review the guidance and try again.');
+});
+</script></body></html>

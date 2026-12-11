@@ -1,0 +1,21 @@
+# Reference snippet only. Merge into your installed Suricata configuration.
+vars:
+  address-groups:
+    HOME_NET: "[192.168.56.0/24]"  # Replace with your authorized lab subnet.
+    EXTERNAL_NET: "!$HOME_NET"
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - suricata.rules
+  - local.rules
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - dns
+        - http
+        - flow
